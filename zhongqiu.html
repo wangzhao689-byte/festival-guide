@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中秋节准备指南 - 传统节日指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            background: white;
+            color: #f093fb;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .back-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .header h1 {
+            color: #f093fb;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+        
+        .header .date {
+            color: #666;
+            font-size: 1.2em;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .section h2 {
+            color: #f093fb;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #f093fb;
+            padding-bottom: 10px;
+        }
+        
+        .checklist {
+            list-style: none;
+        }
+        
+        .checklist li {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+        
+        .checklist .icon {
+            font-size: 2em;
+            margin-right: 15px;
+        }
+        
+        .checklist .content {
+            flex: 1;
+        }
+        
+        .checklist .content h4 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .checklist .content p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .checklist .important {
+            background: #fff3cd;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8em;
+            color: #856404;
+            margin-left: 10px;
+        }
+        
+        .tips {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        
+        .tips h3 {
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .tips ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+        
+        .tips li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        .tips li::before {
+            content: '💡 ';
+        }
+        
+        .moon-cake-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .moon-cake-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .moon-cake-card .icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        
+        .moon-cake-card h4 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .moon-cake-card p {
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-btn">← 返回首页</a>
+        
+        <div class="header">
+            <h1>🥮 中秋节准备指南</h1>
+            <p class="date">农历八月十五 | 团圆赏月节</p>
+        </div>
+        
+        <!-- 必备物品清单 -->
+        <div class="section">
+            <h2>📋 必备物品清单</h2>
+            <ul class="checklist">
+                <li>
+                    <div class="icon">🥮</div>
+                    <div class="content">
+                        <h4>月饼 <span class="important">必备</span></h4>
+                        <p>根据家人口味准备，传统口味：莲蓉、豆沙、五仁；新式口味：流心、冰皮</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="icon">🍵</div>
+                    <div class="content">
+                        <h4>茶叶</h4>
+                        <p>乌龙茶、普洱茶、绿茶等，配月饼解腻</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="icon">🍇</div>
+                    <div class="content">
+                        <h4>水果</h4>
+                        <p>柚子（应季）、葡萄、苹果、石榴等圆形水果</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="icon">🌕</div>
+                    <div class="content">
+                        <h4>赏月用品</h4>
+                        <p>选择开阔地点，可带望远镜观赏月亮</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="icon">🪑</div>
+                    <div class="content">
+                        <h4>户外用品</h4>
+                        <p>折叠椅、野餐垫、小桌子（户外赏月用）</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="icon">🏮</div>
+                    <div class="content">
+                        <h4>灯笼蜡烛</h4>
+                        <p>传统灯笼、红色蜡烛，增加节日气氛</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="icon">🍽️</div>
+                    <div class="content">
+                        <h4>团圆饭食材</h4>
+                        <p>鱼（年年有余）、螃蟹（中秋应季）、鸡肉等</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="icon">🎁</div>
+                    <div class="content">
+                        <h4>礼品</h4>
+                        <p>拜访亲友时带的月饼礼盒、水果篮等</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- 月饼种类 -->
+        <div class="section">
+            <h2>🥮 月饼种类推荐</h2>
+            <div class="moon-cake-types">
+                <div class="moon-cake-card">
+                    <div class="icon">🟡</div>
+                    <h4>莲蓉蛋黄</h4>
+                    <p>经典传统，蛋黄象征满月</p>
+                </div>
+                <div class="moon-cake-card">
+                    <div class="icon">⚪</div>
+                    <h4>白莲蓉</h4>
+                    <p>清香不腻，适合长辈</p>
+                </div>
+                <div class="moon-cake-card">
+                    <div class="icon">🟤</div>
+                    <h4>五仁</h4>
+                    <p>传统口味，营养丰富</p>
+                </div>
+                <div class="moon-cake-card">
+                    <div class="icon">🍫</div>
+                    <h4>流心奶黄</h4>
+                    <p>新式口味，年轻人喜爱</p>
+                </div>
+                <div class="moon-cake-card">
+                    <div class="icon">🍓</div>
+                    <h4>冰皮</h4>
+                    <p>冷藏食用，清爽不腻</p>
+                </div>
+                <div class="moon-cake-card">
+                    <div class="icon">🍵</div>
+                    <h4>抹茶</h4>
+                    <p>茶香浓郁，独特风味</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 中秋习俗 -->
+        <div class="section">
+            <h2>🌕 中秋习俗</h2>
+            <ul class="checklist">
+                <li>
+                    <div class="icon">👨‍👩‍👧‍👦</div>
+                    <div class="content">
+                        <h4>家人团聚</h4>
+                        <p>中秋最重要的意义，全家人一起吃团圆饭</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="icon">🌕</div>
+                    <div class="content">
+                        <h4>赏月</h4>
+                        <p>晚饭后在阳台或户外赏月，月亮最圆最亮</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="icon">🥮</div>
+                    <div class="content">
+                        <h4>吃月饼</h4>
+                        <p>分食月饼，象征团圆和睦</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="icon">🏮</div>
+                    <div class="content">
+                        <h4>玩灯笼</h4>
+                        <p>小朋友提灯笼游玩，增加节日气氛</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="icon">🎑</div>
+                    <div class="content">
+                        <h4>祭月</h4>
+                        <p>部分地区保留祭月习俗，摆放供品</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- 小贴士 -->
+        <div class="tips">
+            <h3>💡 温馨提示</h3>
+            <ul>
+                <li>月饼含糖量高，老人小孩适量食用</li>
+                <li>提前购买月饼，避免节前涨价和缺货</li>
+                <li>户外赏月注意防蚊虫，带驱蚊水</li>
+                <li>中秋前后天气转凉，带件外套</li>
+                <li>可以准备一些应季水果：柚子、石榴、葡萄</li>
+                <li>提前联系亲友，安排团聚时间</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

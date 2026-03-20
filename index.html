@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>传统节日指南 - 老黄历</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .today-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .today-card h2 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+        
+        .today-date {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .today-lunar {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+        
+        .festival-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .festival-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .festival-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .festival-card h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        
+        .festival-card .date {
+            color: #999;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+        
+        .festival-card .desc {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .festival-card .tag {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin-top: 10px;
+        }
+        
+        .prep-list {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .prep-list h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .prep-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .prep-item:last-child {
+            border-bottom: none;
+        }
+        
+        .prep-icon {
+            font-size: 2em;
+            margin-right: 15px;
+        }
+        
+        .prep-info {
+            flex: 1;
+        }
+        
+        .prep-info h4 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .prep-info p {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .festival-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>📅 传统节日指南</h1>
+            <p class="subtitle">老黄历 · 节日习俗 · 准备清单</p>
+        </div>
+        
+        <!-- 今日节日 -->
+        <div class="today-card">
+            <h2>🎯 今日</h2>
+            <div class="today-date" id="todayDate">加载中...</div>
+            <div class="today-lunar" id="todayLunar">
+                农历：加载中...
+            </div>
+            <div id="todayFestival" style="margin-top: 15px; display: none;">
+                <strong>🎊 今日节日：</strong>
+                <span id="festivalName"></span>
+            </div>
+        </div>
+        
+        <!-- 节日列表 -->
+        <h2 style="color: white; margin-bottom: 15px; text-shadow: 0 2px 4px rgba(0,0,0,0.2);">📜 重要节日</h2>
+        <div class="festival-grid">
+            <!-- 清明节 -->
+            <div class="festival-card" onclick="showDetail('qingming')">
+                <h3>🌸 清明节</h3>
+                <p class="date">公历 4 月 4-6 日</p>
+                <p class="desc">扫墓祭祖，踏青郊游，缅怀先人</p>
+                <span class="tag">重要节日</span>
+            </div>
+            
+            <!-- 中秋节 -->
+            <div class="festival-card" onclick="showDetail('zhongqiu')">
+                <h3>🥮 中秋节</h3>
+                <p class="date">农历八月十五</p>
+                <p class="desc">团圆赏月，吃月饼，家人团聚</p>
+                <span class="tag">重要节日</span>
+            </div>
+            
+            <!-- 天赦日 -->
+            <div class="festival-card" onclick="showDetail('tianshe')">
+                <h3>🙏 天赦日</h3>
+                <p class="date">每年约 5-6 天</p>
+                <p class="desc">祈福消灾，赦免过错，宜祭祀祈福</p>
+                <span class="tag">黄道吉日</span>
+            </div>
+            
+            <!-- 祭灶节 -->
+            <div class="festival-card" onclick="showDetail('jizao')">
+                <h3>🔥 祭灶节</h3>
+                <p class="date">农历腊月二十三/二十四</p>
+                <p class="desc">送灶神上天，准备年货的开始</p>
+                <span class="tag">传统节日</span>
+            </div>
+            
+            <!-- 端午节 -->
+            <div class="festival-card" onclick="showDetail('duanwu')">
+                <h3>🐉 端午节</h3>
+                <p class="date">农历五月初五</p>
+                <p class="desc">赛龙舟，吃粽子，挂艾草</p>
+                <span class="tag">重要节日</span>
+            </div>
+            
+            <!-- 春节 -->
+            <div class="festival-card" onclick="showDetail('chunjie')">
+                <h3>🧧 春节</h3>
+                <p class="date">农历正月初一</p>
+                <p class="desc">拜年，放鞭炮，吃团圆饭</p>
+                <span class="tag">最重要</span>
+            </div>
+        </div>
+        
+        <!-- 准备清单 -->
+        <div class="prep-list" style="margin-top: 20px;">
+            <h3>📝 通用准备清单</h3>
+            
+            <div class="prep-item">
+                <div class="prep-icon">🕯️</div>
+                <div class="prep-info">
+                    <h4>香烛纸钱</h4>
+                    <p>祭祀用，选择质量好的天然香</p>
+                </div>
+            </div>
+            
+            <div class="prep-item">
+                <div class="prep-icon">🍎</div>
+                <div class="prep-info">
+                    <h4>水果供品</h4>
+                    <p>苹果（平安）、橙子（成功）、香蕉等</p>
+                </div>
+            </div>
+            
+            <div class="prep-item">
+                <div class="prep-icon">🍶</div>
+                <div class="prep-info">
+                    <h4>酒水茶</h4>
+                    <p>白酒、黄酒或清茶，敬祖先</p>
+                </div>
+            </div>
+            
+            <div class="prep-item">
+                <div class="prep-icon">🍚</div>
+                <div class="prep-info">
+                    <h4>主食糕点</h4>
+                    <p>米饭、馒头、传统糕点</p>
+                </div>
+            </div>
+            
+            <div class="prep-item">
+                <div class="prep-icon">🌸</div>
+                <div class="prep-info">
+                    <h4>鲜花</h4>
+                    <p>菊花、百合等，扫墓用</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 页脚 -->
+        <div class="footer">
+            <p>© 2026 传统节日指南 | 传承中华文化</p>
+        </div>
+    </div>
+    
+    <script>
+        // 设置今日日期
+        function setToday() {
+            const now = new Date();
+            const options = { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                weekday: 'long'
+            };
+            document.getElementById('todayDate').textContent = now.toLocaleDateString('zh-CN', options);
+            
+            // 简单农历计算（示例）
+            const lunarDate = getLunarDate(now);
+            document.getElementById('todayLunar').innerHTML = `农历：${lunarDate}`;
+            
+            // 检查是否有节日
+            checkFestival(now);
+        }
+        
+        // 简单农历转换（实际项目建议使用农历库）
+        function getLunarDate(date) {
+            // 这里简化处理，实际应该使用农历算法
+            const year = date.getFullYear();
+            const month = date.getMonth() + 1;
+            const day = date.getDate();
+            
+            // 示例：返回固定格式
+            return `${year}年${month}月${day}日`;
+        }
+        
+        // 检查节日
+        function checkFestival(date) {
+            const month = date.getMonth() + 1;
+            const day = date.getDate();
+            
+            const festivals = {
+                '4-5': '清明节',
+                '5-5': '端午节',
+                '8-15': '中秋节',
+                '1-1': '春节'
+            };
+            
+            const key = `${month}-${day}`;
+            if (festivals[key]) {
+                document.getElementById('todayFestival').style.display = 'block';
+                document.getElementById('festivalName').textContent = festivals[key];
+            }
+        }
+        
+        // 显示详情（后续可以扩展到独立页面）
+        function showDetail(festival) {
+            alert('功能开发中：' + festival + '\n\n将显示详细的准备清单和习俗说明！');
+        }
+        
+        // 页面加载时执行
+        window.onload = setToday;
+    </script>
+</body>
+</html>

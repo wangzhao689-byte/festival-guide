@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>清明节准备指南 - 传统节日指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            background: white;
+            color: #11998e;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .back-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .header h1 {
+            color: #11998e;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+        
+        .header .date {
+            color: #666;
+            font-size: 1.2em;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .section h2 {
+            color: #11998e;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #11998e;
+            padding-bottom: 10px;
+        }
+        
+        .checklist {
+            list-style: none;
+        }
+        
+        .checklist li {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+        
+        .checklist .icon {
+            font-size: 2em;
+            margin-right: 15px;
+        }
+        
+        .checklist .content {
+            flex: 1;
+        }
+        
+        .checklist .content h4 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .checklist .content p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .checklist .important {
+            background: #fff3cd;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8em;
+            color: #856404;
+            margin-left: 10px;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #11998e;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #11998e;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #11998e;
+        }
+        
+        .timeline-item h4 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .timeline-item p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .tips {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        
+        .tips h3 {
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .tips ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+        
+        .tips li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        .tips li::before {
+            content: '💡 ';
+        }
+        
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-btn">← 返回首页</a>
+        
+        <div class="header">
+            <h1>🌸 清明节准备指南</h1>
+            <p class="date">公历 4 月 4-6 日 | 农历三月初</p>
+        </div>
+        
+        <!-- 必备物品清单 -->
+        <div class="section">
+            <h2>📋 必备物品清单</h2>
+            <ul class="checklist">
+                <li>
+                    <div class="icon">🕯️</div>
+                    <div class="content">
+                        <h4>香烛 <span class="important">必备</span></h4>
+                        <p>白色或红色蜡烛 1 对，天然香 1 把（建议 9 支或 12 支）</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="icon">🧧</div>
+                    <div class="content">
+                        <h4>纸钱 <span class="important">必备</span></h4>
+                        <p>金银元宝、冥币、往生咒等，选择质量好的</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="icon">🍎</div>
+                    <div class="content">
+                        <h4>水果供品</h4>
+                        <p>苹果（平安）、橙子（成功）、香蕉，单数为宜（3 或 5 个）</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="icon">🍶</div>
+                    <div class="content">
+                        <h4>酒水</h4>
+                        <p>白酒或黄酒 1 瓶，用于祭奠</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="icon">🌸</div>
+                    <div class="content">
+                        <h4>鲜花 <span class="important">推荐</span></h4>
+                        <p>白色或黄色菊花，百合花，康乃馨</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="icon">🍚</div>
+                    <div class="content">
+                        <h4>主食糕点</h4>
+                        <p>逝者生前喜欢的食物，或传统糕点</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="icon">🧹</div>
+                    <div class="content">
+                        <h4>清洁工具</h4>
+                        <p>扫帚、抹布、除草工具，用于清理墓地</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="icon">🎨</div>
+                    <div class="content">
+                        <h4>油漆毛笔</h4>
+                        <p>红色油漆和毛笔，用于描墓碑文字</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- 祭祀流程 -->
+        <div class="section">
+            <h2>📿 祭祀流程</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>第一步：清理墓地</h4>
+                    <p>到达墓地后，先清理周围的杂草、垃圾，擦拭墓碑，保持整洁。</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>第二步：摆放供品</h4>
+                    <p>将水果、糕点、酒水等供品摆放在墓前，整齐排列。</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>第三步：点燃香烛</h4>
+                    <p>点燃蜡烛和香，插在香炉中。一般插 3 支香，代表天地人三才。</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>第四步：焚烧纸钱</h4>
+                    <p>在指定的焚烧区域燃烧纸钱，注意安全，等完全熄灭后再离开。</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>第五步：行礼祭拜</h4>
+                    <p>向祖先行礼（三鞠躬或磕头），默念祈福话语，表达思念之情。</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>第六步：收拾离开</h4>
+                    <p>等香烛燃尽或安全熄灭后，收拾供品，确认火源完全熄灭再离开。</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 注意事项 -->
+        <div class="section">
+            <h2>⚠️ 注意事项</h2>
+            <ul class="checklist">
+                <li>
+                    <div class="icon">⏰</div>
+                    <div class="content">
+                        <h4>最佳时间</h4>
+                        <p>上午 7 点至下午 3 点，避免傍晚后去扫墓</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="icon">👕</div>
+                    <div class="content">
+                        <h4>着装要求</h4>
+                        <p>穿着素色衣服，避免鲜艳色彩，表示尊重</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="icon">🔥</div>
+                    <div class="content">
+                        <h4>防火安全</h4>
+                        <p>严格遵守当地防火规定，不在禁止区域焚烧</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="icon">🤫</div>
+                    <div class="content">
+                        <h4>保持肃静</h4>
+                        <p>墓地内保持安静，不大声喧哗，尊重他人</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="icon">🤰</div>
+                    <div class="content">
+                        <h4>特殊人群</h4>
+                        <p>孕妇、幼儿、体弱者建议不参与扫墓</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- 小贴士 -->
+        <div class="tips">
+            <h3>💡 温馨提示</h3>
+            <ul>
+                <li>提前查看天气预报，选择晴朗天气前往</li>
+                <li>带上饮用水和简单食物，扫墓可能耗时较长</li>
+                <li>准备垃圾袋，带走产生的垃圾</li>
+                <li>可以带上相机，记录家族墓地位置（如果允许拍照）</li>
+                <li>考虑环保，可选择鲜花代替纸钱</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
